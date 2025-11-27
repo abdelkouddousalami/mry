@@ -1,0 +1,150 @@
+{
+	"info": {
+		"name": "FX Deals API",
+		"description": "Collection for testing FX Deals Data Warehouse API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Deal - Success",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"dealUniqueId\": \"DEAL001\",\n  \"fromCurrency\": \"USD\",\n  \"toCurrency\": \"EUR\",\n  \"dealTimestamp\": \"2024-01-15T10:30:00\",\n  \"dealAmount\": 1000.50\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/deals",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"deals"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Deal - Duplicate (409 Conflict)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"dealUniqueId\": \"DEAL001\",\n  \"fromCurrency\": \"GBP\",\n  \"toCurrency\": \"JPY\",\n  \"dealTimestamp\": \"2024-01-15T11:00:00\",\n  \"dealAmount\": 500.25\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/deals",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"deals"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Deal - Validation Error (400 Bad Request)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"dealUniqueId\": \"\",\n  \"fromCurrency\": \"US\",\n  \"toCurrency\": \"\",\n  \"dealTimestamp\": null,\n  \"dealAmount\": -100\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/deals",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"deals"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Deal - Valid Deal 2",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"dealUniqueId\": \"DEAL002\",\n  \"fromCurrency\": \"gbp\",\n  \"toCurrency\": \"jpy\",\n  \"dealTimestamp\": \"2024-01-15T14:30:00\",\n  \"dealAmount\": 750.75\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/deals",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"deals"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Deal - Large Amount",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"dealUniqueId\": \"DEAL003\",\n  \"fromCurrency\": \"EUR\",\n  \"toCurrency\": \"CHF\",\n  \"dealTimestamp\": \"2024-01-16T09:15:00\",\n  \"dealAmount\": 999999.9999\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/deals",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"deals"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	]
+}

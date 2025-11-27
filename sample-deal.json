@@ -1,0 +1,7 @@
+{
+  "dealUniqueId": "DEAL001",
+  "fromCurrency": "USD",
+  "toCurrency": "EUR",
+  "dealTimestamp": "2024-01-15T10:30:00",
+  "dealAmount": 1000.50
+}
